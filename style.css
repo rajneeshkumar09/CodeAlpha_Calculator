@@ -1,0 +1,94 @@
+:root {
+  --bg: #4e4155;
+  --panel: #2c3432;
+  --btn: #2e535a;
+  --btn-hover: #36393d;
+  --accent: #548ce6;
+  --text: #f5f6fa;
+  --allaccent: #d62424;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+}
+
+.calculator {
+  background: var(--panel);
+  padding: 0.5rem;
+  border-radius: 12px;
+  height: 65vh;
+  width: clamp(260px, 45vw, 420px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+.screen {
+  background: #698174;
+  color: rgb(5, 223, 150);
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 2rem;
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .2rem;
+  margin-top: 0.5rem;
+  opacity: 0.9;
+}
+
+button {
+  padding: 1rem;
+  font-size: 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--btn);
+  color: var(--text);
+  cursor: pointer;
+  transition: background .2s ease, transform .1s ease;
+
+}
+
+button:hover {
+  background: var(--btn-hover);
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.accent {
+  background: var(--accent);
+  column-span: 2;
+}
+
+.allaccent {
+  background: var(--allaccent);
+}
+
+/* Responsive tweaks */
+@media (max-width: 400px) {
+  .screen {
+    font-size: 1.5rem;
+    padding: .75rem;
+  }
+
+  button {
+    padding: .75rem;
+    font-size: 1rem;
+  }
+}
